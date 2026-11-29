@@ -1285,6 +1285,27 @@ Let's continue developing robotics, sharing knowledge, and leaving our mark on t
 
 **Special thanks to World Robot Olympiad.** Participation in WRO has inspired many members of our community to genuinely fall in love with robotics, and for some of us, it has become more than just a competition — it has become the foundation of our future careers and lifelong dedication to robotics and engineering.
 
+<table>
+  <tr>
+    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive1.jpeg" width="200"></td>
+    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive2.jpeg" width="200"></td>
+    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive3.jpeg" width="200"></td>
+    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive4.jpeg" width="200"></td>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive5.jpeg" width="200"></td>
+    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive6.jpeg" width="200"></td>
+    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive7.jpeg" width="200"></td>
+    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive8.jpeg" width="200"></td>
+  </tr>
+  <tr>
+    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive9.jpeg" width="200"></td>
+    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive10.jpeg" width="200"></td>
+    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Vehicle_photos/robot_archive.jpeg" width="200"></td>
+  </tr>
+</table>
+
+
 <!-- 
 
 
