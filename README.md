@@ -1287,22 +1287,22 @@ Let's continue developing robotics, sharing knowledge, and leaving our mark on t
 
 <table>
   <tr>
-    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive1.jpeg" width="200"></td>
-    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive2.jpeg" width="200"></td>
-    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive3.jpeg" width="200"></td>
+    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive1.jpeg" width = 33%></td>
+    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive2.jpeg" width = 33%></td>
+    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive3.jpeg" width = 33%></td>
   </tr>
   <tr>
-    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive4.jpeg" width="200"></td>
-    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive5.jpeg" width="200"></td>
-    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive6.jpeg" width="200"></td>
+    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive4.jpeg" width = 33%></td>
+    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive5.jpeg" width = 33%></td>
+    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive6.jpeg" width = 33%></td>
   </tr>
   <tr>
-    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive7.jpeg" width="200"></td>
-    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive8.jpeg" width="200"></td>
-    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive9.jpeg" width="200"></td>
+    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive7.jpeg" width = 33%></td>
+    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive8.jpeg" width = 33%></td>
+    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive9.jpeg" width = 33%></td>
   </tr>
-    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive10.jpeg" width="200"></td>
-    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Vehicle_photos/robot_archive.jpeg" width="200"></td>
+    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/archive10.jpeg" width = 33%></td>
+    <td><img src="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Vehicle_photos/robot_archive.jpeg" width = 33%></td>
   </tr>
 </table>
 
