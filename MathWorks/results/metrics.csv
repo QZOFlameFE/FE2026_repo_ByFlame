@@ -1,0 +1,17 @@
+name,value
+sf_diff_slope_cm_per_s,0.08
+sf_diff_mean_cm,2.66667
+sf_diff_rms_cm,3.05505
+sf_mc_rmse,[3.19081 3.92791 3.1674 0.170601]
+sf_noise_sigma,[0.25 0.5 1 2 3 4]
+sf_noise_rmse,[2.71636 2.82104 3.02534 3.28329 3.03566 2.86148 3.97853 3.88682 3.91468 4.52479 5.01934 5.47196 2.78453 2.90656 3.16313 2.84393 3.25936 4.08708 0.0757176 0.110104 0.16241 0.266471 0.356907 0.488695]
+pid_baseline.os,16.8582
+pid_baseline.ts,0.24
+pid_baseline.ess,1.26296e-06
+vd_R_at_70deg_cm,3.4832
+odo_cm2deg_model,9.5493
+odo_cm2deg_code,9.54958
+odo_check_rel_err_pct,-0.00294897
+v_model_cm_s,32.6716
+v_readme_cm_s,25
+pwr_typical_W,[6.498 7.011]
