@@ -1,0 +1,14 @@
+ByFlame_Robot, 9 s, v = 25 cm/s, dt = 0.02 s
+
+layout A
+  red pillar at X = -10, Y = 100: passed on the right (rule: right), smallest gap 4.6 cm
+  green pillar at X = +10, Y = 150: passed on the left (rule: left), smallest gap 4.3 cm
+  max |X| 3.5 cm (wall at 50 cm minus half body 5.8 cm)
+  max |wheel angle| 16.8 deg, max |aim| 53.1 deg
+  pillar seen by Pixy for 4.68 s
+
+layout B
+  red pillar at X = +10, Y = 100: passed on the right (rule: right), smallest gap -2.5 cm  -> CONTACT
+  max |X| 16.1 cm (wall at 50 cm minus half body 5.8 cm)
+  max |wheel angle| 62.4 deg, max |aim| 75.0 deg
+  pillar seen by Pixy for 2.82 s
