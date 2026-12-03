@@ -1128,7 +1128,7 @@ The README file contains all the information about the project structure and is 
 
 # Code explanation
 The code is written in LEGO MINDSTORMS block programming language and you can download and check it 
-<a href="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/tree/main/Instructions">here</a>. </br>
+<a href="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/MathWorks/README.md">here</a>. </br>
 You can also download the previous version of the code, compare it with the new one, and follow our progress.</br>
 <a href="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Instructions/FECHALLENGE2025YA.ev3">previous code</a> <br> <br>
 
