@@ -72,7 +72,7 @@ CONTENT
 -->
 
 # MathWorks usage
-<p> Our team used MathWork's apps MATLAB and Simulink to demonstrate some graphics, comparisons, simulations of our engineering solutions. You can see it <a href="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/MathWorks/README.md">there</a>.  </p>
+<p> Our team used MathWork's apps MATLAB and Simulink to demonstrate some graphics, comparisons, simulations of our engineering solutions. You can see it <a href="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/MathWorks/README.md">there</a>.  </p>
 
 # Mobility and mechanical design
 
