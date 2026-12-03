@@ -276,9 +276,12 @@ In the current design, the Intelligent EV3 Brick is moved forwards and placed ab
 # Power and sensor architecture
 
 ### Power architecture and source selection
-Powering the sub-electronics on board the robot is done by the<a href="https://pybricks.com/ev3-micropython/startbrick.html"> **LEGO MINDSTORMS EV3 Rechargeable DC Battery Pack**</a>  (Nominal 7.4V, model number 60530) in an untouched form and **3.7V, 5800 mwh Li-ion battery** for pixy camera. We are using Li-ion battery for pixy camera for stability reasons as EV3 battery causes voltage fluctuations affecting a camera influence its parameters, such as brightness and so impacts color and block recognition.
+The final robot uses dual-source power architecture to separate the vision system from the main electromechanical system. We used <a href="https://pybricks.com/ev3-micropython/startbrick.html"> **LEGO MINDSTORMS EV3 Rechargeable DC Battery Pack**</a>  (Nominal 7.4V, model number 60530) in an untouched form and **3.7V, 5800 mwh 18650 Li-ion battery** for pixy camera. </br>
 
-Empirically measuring during track tests, it was discovered that the most optimal interval for operation in which the sensors show reliable readings and motor functions operate deterministically falls within the range of **7.6V to 8.2V**. 
+Initially, all electronic components, including the Pixy2 camera, were powered directly by the LEGO MINDSTORMS EV3 Intelligent Brick using its original 7.4 V rechargeable battery pack. However, during experimental testing, we observed that as the EV3 battery discharged, the brightness of the images captured by the Pixy2 camera decreased. This affected the consistency of color recognition, particularly when detecting red and green traffic pillars. Since our obstacle avoidance algorithm relies on camera data, changes in image brightness could lead to inconsistent robot behavior. Additionally, the motors and other sensors shared the same power source, creating a potential risk of voltage fluctuations during acceleration and steering. To address this issue, we introduced an independent power supply dedicated exclusively to the Pixy2 camera. Connection to the brick was done by this scheme: 
+
+
+Empirically measuring during track tests, it was discovered that the most optimal interval of EV3 battery for operation in which the sensors show reliable readings and motor functions operate deterministically falls within the range of **7.6V to 8.2V**. 
 
 The EV3 P-Brick has **4 ports for motors** and **4 ports for sensors**.  
 Power consumption details for motors and sensors can be found here:  
