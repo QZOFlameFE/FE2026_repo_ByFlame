@@ -259,7 +259,8 @@ Provides rigid, zero-backlash mating but increases structural resistance, making
 
   The explanation of our construction design is on our youtube channel <a href="https://www.youtube.com/channel/UC0_5yZ2aPdJc0X5wtIw4ZcA">"QZO Flame"[4] (tag: @QZOFlame)</a>.
    
-   * [Building Instructions and BOM](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Instructions/instruction.pdf)
+   * [Building Instructions and BOM full LEGO](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Instructions/instruction.pdf)
+   * [3D models of robot construction](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/tree/main/Instructions/CustomParts)
    * [3D model of Pixy Camera_Case](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/3D_models/README.md) <br> (used application AutoCAD)
 
 ### Center of mass and weight distribution
