@@ -276,7 +276,7 @@ In the current design, the Intelligent EV3 Brick is moved forwards and placed ab
 # Power and sensor architecture
 
 ### Power architecture and source selection
-Powering the sub-electronics on board the robot is done only by the<a href="https://pybricks.com/ev3-micropython/startbrick.html"> **LEGO MINDSTORMS EV3 Rechargeable DC Battery Pack**</a>  (Nominal 7.4V, model number 60530) in an untouched form. The use of third-party lithium batteries or any other non-standard modifications was not considered at all for reasons of safety and durability of equipment.
+Powering the sub-electronics on board the robot is done by the<a href="https://pybricks.com/ev3-micropython/startbrick.html"> **LEGO MINDSTORMS EV3 Rechargeable DC Battery Pack**</a>  (Nominal 7.4V, model number 60530) in an untouched form and **3.7V, 5800 mwh Li-ion battery** for pixy camera. We are using Li-ion battery for pixy camera for stability reasons as EV3 battery causes voltage fluctuations affecting a camera influence its parameters, such as brightness and so impacts color and block recognition.
 
 Empirically measuring during track tests, it was discovered that the most optimal interval for operation in which the sensors show reliable readings and motor functions operate deterministically falls within the range of **7.6V to 8.2V**. 
 
@@ -388,15 +388,15 @@ Considering the potential decrease in battery voltage that may affect the repeat
   <h4>1) Idle Mode</h4>
   <b>I<sub>electronics</sub> = I<sub>EV3</sub> + I<sub>sensors</sub></b>
   </br>
-  <b>So, I<sub>electronics</sub> = I<sub>idle</sub> = 0.30 - 0.43 A (sum of sensors + brick)</b>
+  <b>So, I<sub>electronics</sub> = I<sub>idle</sub> = 0.13 - 0.29 A (sum of sensors + brick)</b>
   </br>
   <b>Taking voltage of EV3 Brick (7.6 - 8.2 V) and P = UI formula we get:</b> 
   </br>
-  <b>P<sub>min</sub> = 7.6 * 0.30 = 2.28 W </b>
+  <b>P<sub>min</sub> = 7.6 * 0.14 = 1.06 W </b>
   </br>
-  <b>P<sub>max</sub> = 8.2 * 0.43 = 3.53 W </b>
+  <b>P<sub>max</sub> = 8.2 * 0.29 = 2.38 W </b>
   </br>
-  <b>Taking P<sub>max</sub> = P<sub>idle</sub> = 3.53 W</b>
+  <b>Taking P<sub>max</sub> = P<sub>idle</sub> = 2.38 W</b>
 </p>
 </br>
 <h4>2) Normal/Driving Mode</h4>
@@ -434,11 +434,11 @@ Considering the potential decrease in battery voltage that may affect the repeat
 <p>
   <b>I<sub>motors</sub> = 0.63 - 1.12 A </b> 
   </br>
-  <b>I<sub>normal</sub> = I<sub>motors</sub> + I<sub>electronics</sub> = 0.93 - 1.55 A </b> 
+  <b>I<sub>normal</sub> = I<sub>motors</sub> + I<sub>electronics</sub> = 0.66 - 1.42 A </b> 
   </br>
-  <b>P<sub>min</sub> = 7.6 * 0.93 = 7.07 W</b>
+  <b>P<sub>min</sub> = 7.6 * 0.66 = 5.02 W</b>
   </br>
-  <b>P<sub>max</sub> = P<sub>normal</sub> =8.2 * 1.55 = 12.71 W</b>
+  <b>P<sub>max</sub> = P<sub>normal</sub> = 8.2 * 1.42 = 12.65 W</b>
 </p> 
 </br>
 <b>For our program/code for Obstacle Challenge case:</b> 
@@ -463,8 +463,8 @@ Considering the potential decrease in battery voltage that may affect the repeat
   <tbody>
     <tr>
       <td> Idle </td>
-      <td> 0.30 - 0.43 A </td>
-      <td> 2.28 - 3.53 W </td>
+      <td> 0.13 - 0.29 A </td>
+      <td> 1.06 - 2.38 W </td>
     </tr>
     <tr>
       <td> Normal Driving </td>
