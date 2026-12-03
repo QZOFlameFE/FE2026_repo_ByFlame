@@ -261,6 +261,7 @@ Provides rigid, zero-backlash mating but increases structural resistance, making
    
    * [Building Instructions and BOM full LEGO](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Instructions/instruction.pdf)
    * [3D models of robot construction](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/tree/main/Instructions/CustomParts)
+     ![alt-text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Instructions/CustomParts/thumbnail.png)
    * [3D model of Pixy Camera_Case](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/3D_models/README.md) <br> (used application AutoCAD)
 
 ### Center of mass and weight distribution
