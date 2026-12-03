@@ -1,4 +1,4 @@
-# MathWorks Modeling Award: QYZYLORDA Flame (ByFlame)
+# MathWorks Modeling Award: QYZYLORDA Flame
 
 **WRO 2026 Future Engineers.** We used MATLAB to model, check and question the algorithms that already run on our LEGO EV3 self-driving car.
 
