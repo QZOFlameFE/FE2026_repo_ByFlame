@@ -260,9 +260,9 @@ Provides rigid, zero-backlash mating but increases structural resistance, making
   The explanation of our construction design is on our youtube channel <a href="https://www.youtube.com/channel/UC0_5yZ2aPdJc0X5wtIw4ZcA">"QZO Flame"[4] (tag: @QZOFlame)</a>.
    
    * [Building Instructions and BOM full LEGO](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Instructions/instruction.pdf)
-   * [3D models of robot construction](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/tree/main/Instructions/CustomParts)
-     ![alt-text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Instructions/CustomParts/thumbnail.png)
-   * [3D model of Pixy Camera_Case](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/3D_models/README.md) <br> (used application AutoCAD)
+   * [3D models of robot construction](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/tree/main/Instructions/CustomParts) </br>
+     ![alt-text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Instructions/CustomParts/thumbnail.png) </br>
+   * [3D model of Pixy Camera_Case](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/3D_models/README.md) <br> (used application Autodesk Fusion)
 
 ### Center of mass and weight distribution
   The placement of heavy elements was extensively iterated to equalize the forces acting normally on both front and rear axles.
