@@ -70,6 +70,10 @@ CONTENT
 
 
 -->
+
+# MathWorks usage
+<p> Our team used MathWork's apps MATLAB and Simulink to demonstrate some graphics, comparisons, simulations of our engineering solutions.  </p>
+
 # Mobility and mechanical design
 
 ![alt text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Vehicle_photos/FEfinalscheme.jpg)
