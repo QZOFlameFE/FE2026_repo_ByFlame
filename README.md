@@ -282,7 +282,7 @@ Initially, all electronic components, including the Pixy2 camera, were powered d
 
 Connection to the brick was done by this scheme: ![alt-text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/schemes/dual-source_power_scheme.jpeg)
 </br>
-For connection we used 5V 2A charging and discharging module for safety, power regulation and showing battery percentage. 
+For connection we used charging module. 5V 2A Type-C Lithium Battery Charging & Discharging Module is a miniature power supply circuit featuring an onboard boost regulator, charger controller, and indicator LED, which utilizes a 3.7V 18650 lithium ion cell to give out 5V / 2A of power while simultaneously charging using Type-C interface. This component helps keep the camera away from drops in voltage on the EV3 motors but still needs charging of a separate battery. 
 
 Empirically measuring during track tests, it was discovered that the most optimal interval of EV3 battery for operation in which the sensors show reliable readings and motor functions operate deterministically falls within the range of **7.6V to 8.2V**. 
 
