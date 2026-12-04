@@ -1098,6 +1098,7 @@ The README file contains all the information about the project structure and is 
     </td>
   </tr>
 </table>
+
 ## Evolution of Our Autonomous Driving Software
 
 Our current autonomous driving system is the result of continuous development since 2023. Each competition season introduced new technical challenges that encouraged us to reconsider the limitations of our previous solutions and develop more advanced navigation algorithms. Rather than rebuilding the entire software every year, we retained successful algorithms and gradually introduced new control methods.
