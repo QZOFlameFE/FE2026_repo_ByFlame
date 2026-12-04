@@ -1211,7 +1211,7 @@ The resulting software represents the integration of four years of engineering e
 | Wheel encoder odometry | Basic displacement | Basic displacement | 2D localization | 2D localization |
 | Adaptive sensor fusion | No | No | Yes | Yes |
 | Rotating ultrasonic sensor | No | No | Yes | Yes |
-| Parking strategy | Not required | Perpendicular | Developed further | Parallel |
+| Parking strategy | Not required | Perpendicular | Parallel | Parallel |
 | Modular Python architecture | No | No | No | Yes |
 | Real-time Python diagnostics | No | No | No | Yes |
 
