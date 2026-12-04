@@ -1425,9 +1425,9 @@ Rather than selecting hardware based solely on its generation or technological c
 
 -->
 # Performance videos
-### Open Challenge: https://www.youtube.com/watch?v=7BwItxD5PFI&ab_channel=QZOFlame </br>
-### Obstacle Challenge: https://www.youtube.com/watch?v=Dp4Yk0vj5d8&ab_channel=QZOFlame </br>
-### Robot parts discussion: https://youtu.be/EO1Ps9sOk3s</br>
+### Open Challenge: https://youtu.be/7BwItxD5PFI </br>
+### Obstacle Challenge: https://youtu.be/Dp4Yk0vj5d8 </br>
+### Robot parts discussion: https://youtu.be/Yu6NW2HAPGM</br>
 # <hr/>
 
 
