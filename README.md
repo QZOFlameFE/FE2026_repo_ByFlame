@@ -1156,9 +1156,9 @@ The proportional component corrects the current heading error, while the derivat
 
 The controller can be represented as:
 
-$$
+```math
 u_g = K_p e_g + K_d(e_g - e_{g,\text{previous}})
-$$
+```
 
 The calculated steering target is limited to prevent excessive steering movement.
 
