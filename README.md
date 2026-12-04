@@ -1156,9 +1156,9 @@ The proportional component corrects the current heading error, while the derivat
 
 The controller can be represented as:
 
-```math
-u_g = K_p e_g + K_d(e_g - e_{g,\text{previous}})
-```
+</br
+u_g = K_p e_g + K_d(e_g - e_g <sub>previous</sub>)
+</br>
 
 The calculated steering target is limited to prevent excessive steering movement.
 
@@ -1184,21 +1184,19 @@ Instead of using predefined obstacle avoidance movements, we calculate a dynamic
 
 For a red pillar:
 
-$$
-x_{\text{target}} = -0.27y + 64
-$$
+</br>
+x<sub>target</sub> = -0.27y + 64
+</br>
 
 For a green pillar:
 
-$$
-x_{\text{target}} = 0.27y + 191
-$$
+</br>
+x<sub>target</sub> = 0.27y + 191
+</br>
 
 The steering command is calculated from the difference between the target and measured horizontal image coordinates:
 
-$$
-u_v = 0.5(x_{\text{target}} - x_{\text{measured}})
-$$
+u_v = 0.5(x<sub>target</sub> - x<sub>measured</sub>)
 
 As the pillar approaches the robot, its vertical image coordinate changes, adjusting the desired horizontal position accordingly. This enables the robot to continuously modify its trajectory rather than executing a fixed turning sequence.
 
@@ -1226,23 +1224,23 @@ The algorithm calculates displacement using the average angular movement of the 
 
 The displacement is projected onto the local X and Y axes using the heading measured by the gyroscope:
 
-$$
+```math
 \Delta X = \frac{\Delta\theta}{9.5495782}\sin(\alpha)
-$$
+```
 
-$$
+```math
 \Delta Y = \frac{\Delta\theta}{9.5495782}\cos(\alpha)
-$$
+```
 
 The calculated displacement is added to the previous position:
 
-$$
+```math
 X_k = X_{k-1} + \Delta X
-$$
+```
 
-$$
+```math
 Y_k = Y_{k-1} + \Delta Y
-$$
+```
 
 Here, X represents lateral displacement, while Y represents longitudinal displacement within the current track section.
 
@@ -1274,9 +1272,7 @@ To address these limitations, we developed an adaptive sensor fusion algorithm i
 
 The algorithm compares the lateral position estimated by odometry with the position calculated from ultrasonic measurements:
 
-$$
-\Delta = |X_{\text{odometry}} - X_{\text{ultrasonic}}|
-$$
+\Delta = |X<sub>odometry</sub> - X<sub>ultrasonic</sub>|
 
 A dynamic confidence coefficient called Trust determines how much influence the ultrasonic measurement should have on the corrected position.
 
@@ -1284,9 +1280,7 @@ When the measurements agree, Trust increases. When the difference becomes signif
 
 The corrected lateral position is calculated as:
 
-$$
-X_{\text{corrected}} = T X_{\text{ultrasonic}} + (1 - T) X_{\text{odometry}}
-$$
+X<sub>corrected</sub> = T X<sub>ultrasonic</sub> + (1 - T) X<sub>odometry</sub>
 
 where T is the Trust coefficient, limited to the range from 0 to 1.
 
