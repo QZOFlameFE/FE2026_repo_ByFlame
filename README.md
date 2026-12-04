@@ -1098,7 +1098,123 @@ The README file contains all the information about the project structure and is 
     </td>
   </tr>
 </table>
+## Evolution of Our Autonomous Driving Software
 
+Our current autonomous driving system is the result of continuous development since 2023. Each competition season introduced new technical challenges that encouraged us to reconsider the limitations of our previous solutions and develop more advanced navigation algorithms. Rather than rebuilding the entire software every year, we retained successful algorithms and gradually introduced new control methods.
+
+### 2023 — The Foundation: Gyroscope and Cascaded Control
+
+#### Open Challenge
+
+Our first Future Engineers robot was programmed using the LEGO MINDSTORMS EV3-G graphical programming environment.
+
+The navigation system was based on a gyroscope, a forward-facing ultrasonic sensor, a color sensor, and motor encoders.
+
+The main objective was to maintain straight driving between corners. To achieve this, we developed a cascaded control system consisting of two controllers. The first controller used gyroscope feedback to determine the required steering correction, while the second PID controller positioned the steering mechanism at the requested angle.
+
+The ultrasonic sensor measured the distance to the approaching wall and determined when the robot needed to turn. The color sensor was used to identify the driving direction. At each corner, the gyroscope reference was adjusted by approximately 90 degrees, allowing the same straight-driving algorithm to be reused for the next section.
+
+After completing 12 turns, corresponding to three laps, the robot measured additional displacement using its drivetrain motor encoders and stopped near the center of the starting section.
+
+This navigation principle was also retained for the 2024 Open Challenge.
+
+The main advantages of this approach were its simplicity, low computational requirements, and predictable heading control. However, maintaining a correct heading did not necessarily mean that the robot was positioned correctly within the lane.
+
+#### Obstacle Challenge
+
+For the 2023 Obstacle Challenge, we extended the gyroscope-based navigation system by introducing the Pixy camera.
+
+When no traffic pillar was detected, the robot maintained its heading using the gyroscope controller. When a pillar was detected, the robot switched to a vision-based navigation algorithm.
+
+We developed a linear function that calculated the desired horizontal image coordinate of the pillar according to its vertical image coordinate. The difference between the desired and actual horizontal positions was multiplied by a proportional coefficient to generate the steering target.
+
+This target was then passed to the steering PID controller.
+
+The algorithm allowed the robot to continuously modify its trajectory while approaching an obstacle instead of performing predefined avoidance movements.
+
+When the pillar was no longer detected, the robot returned to gyroscope-based driving. Colored track markings triggered changes in the gyroscope reference to prepare the robot for the next corner.
+
+Although this approach was effective for obstacle avoidance, the robot still lacked information about its absolute lateral position within the lane.
+
+### 2024 — Center-Line Following and the Introduction of Parking
+
+The introduction of parking presented a new challenge for our navigation system.
+
+Previously, when the camera did not detect an obstacle, the robot continued driving while maintaining its current heading. However, this behavior did not guarantee that the robot would return to the center of the lane after passing a pillar. Consequently, it could approach the parking boundaries from an unsafe lateral position.
+
+To address this limitation, we developed a new function called Align Center.
+
+The ultrasonic sensor measured the distance between the robot and the track wall. This measurement was compared with a reference distance corresponding to the desired center-line position.
+
+The resulting lateral position error was converted into a heading correction and passed to the gyroscope controller. The gyroscope controller then generated the steering target, which was executed by the steering PID controller.
+
+This allowed the robot to correct both its heading and lateral position, gradually returning to the desired driving line after avoiding obstacles.
+
+For parking, we used the Pixy camera to identify the parking area and the ultrasonic sensor to perform the final maneuver.
+
+The 2024 parking area was particularly challenging because its length was only 1.25 times the length of the robot. Due to the limited available space, we developed a perpendicular parking strategy as a practical compromise rather than attempting a full parallel parking maneuver.
+
+We also introduced a motorized folding camera mechanism. At the end of the parking sequence, the camera could be retracted to reduce the robot's external dimensions and help fit its complete projection within the parking area.
+
+These developments demonstrated the importance of combining mechanical design, sensor placement, and software control when solving complex autonomous driving tasks.
+
+However, the center-line following algorithm remained highly dependent on the reliability of ultrasonic measurements. Traffic pillars and other field elements could interfere with the sensor and produce incorrect position corrections.
+
+### 2025 — Adaptive Sensor Fusion and Rotating Ultrasonic Sensor
+
+In 2025, our main objective was to improve position estimation and reduce dependence on individual sensor measurements.
+
+We introduced wheel encoder odometry to estimate the robot's position using motor rotation and gyroscope information. Odometry provided continuous position estimates, including during situations in which the ultrasonic sensor could not reliably detect the wall.
+
+However, odometry alone was not sufficient because its errors accumulated as the robot traveled around the field.
+
+To combine the advantages of both systems, we developed an adaptive sensor fusion algorithm inspired by the Kalman filter.
+
+The algorithm introduced a dynamic confidence variable called Trust. It compared the position estimated by odometry with the position calculated from ultrasonic measurements and adjusted the influence of each source according to their agreement.
+
+When ultrasonic measurements appeared consistent with the estimated position, their influence increased. When a large disagreement appeared, the algorithm could reduce their influence and rely more heavily on odometry.
+
+This reduced the risk of treating a traffic pillar as a track wall and applying an incorrect lateral position correction.
+
+We also developed a motorized rotating ultrasonic sensor mechanism. Instead of measuring distance in a single fixed direction, the sensor could rotate toward different sides of the track.
+
+The Pixy camera provided information about the detected obstacle, allowing the controller to select a more suitable ultrasonic measurement direction.
+
+Together, adaptive sensor fusion and dynamic sensor positioning formed the foundation of our more advanced localization system.
+
+### 2026 — Python Migration and Integrated Autonomous Navigation
+
+In 2026, we migrated our accumulated EV3-G algorithms to Python using the Pybricks MicroPython environment.
+
+The transition was not intended to replace our previous engineering solutions. Instead, it allowed us to reorganize the existing algorithms into a modular, readable, and more easily maintainable software architecture.
+
+Functions that were previously implemented as graphical My Blocks were converted into Python functions. The parallel graphical branches were reorganized into cooperative processes that advance during each control cycle.
+
+The current software integrates gyroscope-based heading control, steering PID regulation, vision-based obstacle avoidance, wheel encoder odometry, geometric position correction, adaptive sensor fusion, dynamic ultrasonic sensor orientation, and autonomous parallel parking.
+
+Additional improvements include centralized sensor acquisition, non-blocking motor commands, automatic camera reconnection attempts, real-time diagnostic output, and separate controller parameters for racing and parking.
+
+The parking algorithm now combines ultrasonic boundary detection, wall-distance control, geometric heading correction, and controlled reverse movements to achieve a parallel parking maneuver.
+
+The resulting software represents the integration of four years of engineering experience. Each development stage addressed a specific limitation of the previous system, gradually transforming a heading-based navigation program into a multi-sensor autonomous driving architecture.
+
+### Development Summary
+
+| Feature | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|
+| Programming environment | EV3-G | EV3-G | EV3-G | Python |
+| Gyroscope heading control | Yes | Yes | Yes | Yes |
+| Steering PID controller | Yes | Yes | Yes | Yes |
+| Vision-based obstacle avoidance | Yes | Yes | Yes | Yes |
+| Center-line following | No | Yes | Yes | Yes |
+| Wheel encoder odometry | Basic displacement | Basic displacement | 2D localization | 2D localization |
+| Adaptive sensor fusion | No | No | Yes | Yes |
+| Rotating ultrasonic sensor | No | No | Yes | Yes |
+| Parking strategy | Not required | Perpendicular | Developed further | Parallel |
+| Modular Python architecture | No | No | No | Yes |
+| Real-time Python diagnostics | No | No | No | Yes |
+
+Our development philosophy has remained consistent throughout these four years: identify a specific limitation, understand its cause, develop an engineering solution, and integrate it into the existing autonomous driving system.
 
 
 ## Team Photos
