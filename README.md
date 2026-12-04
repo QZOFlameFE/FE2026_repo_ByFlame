@@ -1184,13 +1184,11 @@ Instead of using predefined obstacle avoidance movements, we calculate a dynamic
 
 For a red pillar:
 
-</br>
 x<sub>target</sub> = -0.27y + 64
 </br>
 
 For a green pillar:
 
-</br>
 x<sub>target</sub> = 0.27y + 191
 </br>
 
