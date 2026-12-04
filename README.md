@@ -1405,6 +1405,7 @@ Rather than selecting hardware based solely on its generation or technological c
 
 ## Team Photos
 ![alt text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/team%20photo%20together.jpeg)
+![alt text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/Team1.jpeg)
 ![alt text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/workingproccess1.jpeg)
 ![alt text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/workingproccess2.jpeg)
 </br>
