@@ -1016,43 +1016,43 @@ The README file contains all the information about the project structure and is 
 </td>
       <td width=50%>
         
-  ![alt text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Vehicle_photos/FEfinalstyle2.jpeg)
+  ![alt text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Vehicle_photos/Final_Style.jpeg)
     
   </td>
 </tr>
 <tr>
   <td width=50%>
     
-  ![alt text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Vehicle_photos/FEfinalfront.jpeg)
+  ![alt text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Vehicle_photos/Final_Front.jpeg)
     
   </td>
   <td width=50%>
     
-  ![alt text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Vehicle_photos/FEfinalleft.jpeg)
-    
-  </td>
-</tr>
-<tr>
-  <td width=50%>
-    
-  ![alt text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Vehicle_photos/FEfinalback.jpeg)
-    
-  </td>
-  <td width=50%>
-    
-  ![alt text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Vehicle_photos/FEfinalright.jpeg)
+  ![alt text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Vehicle_photos/Final_Left.jpeg)
     
   </td>
 </tr>
 <tr>
   <td width=50%>
     
-  ![alt text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Vehicle_photos/FEfinaltop.jpeg)
+  ![alt text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Vehicle_photos/Final_Back.jpeg)
     
   </td>
   <td width=50%>
     
-  ![alt text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Vehicle_photos/FEfinalbottom.jpeg)
+  ![alt text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Vehicle_photos/Final_Right.jpeg)
+    
+  </td>
+</tr>
+<tr>
+  <td width=50%>
+    
+  ![alt text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Vehicle_photos/Final_Top.jpeg)
+    
+  </td>
+  <td width=50%>
+    
+  ![alt text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Vehicle_photos/Final_Bottom.jpeg)
     
   </td>
 </tr>
