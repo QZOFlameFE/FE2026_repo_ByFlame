@@ -1156,7 +1156,7 @@ The proportional component corrects the current heading error, while the derivat
 
 The controller can be represented as:
 
-</br
+</br>
 u_g = K_p e_g + K_d(e_g - e_g <sub>previous</sub>)
 </br>
 
