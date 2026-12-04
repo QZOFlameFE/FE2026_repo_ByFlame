@@ -54,11 +54,7 @@ So we wrote each system down as equations, rebuilt the robot's logic in MATLAB a
 
 ## 2. Strategy and software architecture
 
-```
-Pixy2 (x, y) ──► target line ──► aim = 0.5·(target − x) ─┐
-Gyro + odometry (X, heading) ──► align() / gyro0() ──────┴─► aim ──► PID_Steering ──► steering motor C
-Odometry X + ultrasonic ──► trust fusion ──► X used by Autopilot
-```
+<p align="center"><img src="figures/logic.png" width="85%" alt="logic"></p>
 
 | Tool | What we used it for |
 |---|---|
