@@ -1132,9 +1132,221 @@ The README file contains all the information about the project structure and is 
 The code is written in LEGO MINDSTORMS block programming language and you can download and check it 
 <a href="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Instructions/mainn.py">here</a>. </br>
 You can also download the previous version of the code, compare it with the new one, and follow our progress.</br>
-<a href="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Instructions/FECHALLENGE2025YA.ev3">previous code</a> <br> <br>
+<a href="http://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Instructions/FE.ev3">previous code</a> <br> <br>
 
-First of all we align the steering wheels to the center, so the robot moves straightforward. Then in configuration we set app all of the variables with specific values and using the bug of LEGO MINDSTORMS we reset the values of gyro sensor. Then our programm splits into 3 streams, first for robot control, 2nd for taking the values of Pixy2 camera into variables for obstacle management and the 3rd is for taking the values of UART sensors that are LEGO sensors and using the logic to determine the line color and round direction, activating the logic flag for turn, also the PID regulator of steering control is managed. Dividing the code into 3 streams is necessary for LEGO platform because it improves data processing and optimization of the programm logic and programm operating speed and improving precisesness of data. All of the key principles are in the 1st stream. This stream used for robot control and is responsible for the aligning to the center and to detour the obstacles. After that the main stream ends a loop for 3 laps and starts the parking. 
+## Explanation of the Main Control Algorithms
+
+### 1. Sensor Acquisition and Control Cycle
+
+**Figure 1. Sensor acquisition function**
+
+The `sensors()` function collects information from all connected sensors and motor encoders at the beginning of each control cycle. These measurements include the gyroscope angle, ultrasonic distance, RGB color values, detected pillar coordinates, and motor positions.
+
+All subsequent control functions use this shared set of measurements. This provides a consistent representation of the robot's state during each iteration. The odometry function is also executed here, ensuring that the robot's position is continuously updated.
+
+### 2. Gyroscope-Based Heading Control
+
+**Figure 2. Gyroscope PD controller**
+
+The gyroscope controller is responsible for maintaining the desired driving direction. It calculates the difference between the current heading and the reference heading and converts this error into a steering target using a proportional-derivative controller.
+
+The proportional component corrects the current heading error, while the derivative component responds to changes in that error. This helps reduce oscillations and improves steering response.
+
+The controller can be represented as:
+
+\[
+u_g = K_p e_g + K_d(e_g-e_{g,previous})
+\]
+
+The calculated steering target is limited to prevent excessive steering movement.
+
+### 3. Closed-Loop Steering Motor Control
+
+**Figure 3. Steering PID controller**
+
+The robot uses a second control loop to position the steering mechanism accurately. Unlike the gyroscope controller, which determines the desired steering position, the steering PID controller controls the physical steering motor.
+
+The motor encoder measures the current steering position. The difference between the desired and measured positions is processed by the PID controller, which continuously adjusts the steering motor speed.
+
+A decaying integral term is used to reduce the accumulation of previous errors. The combination of the heading controller and steering position controller creates a cascaded control system, allowing the robot to maintain its trajectory while accurately controlling the steering mechanism.
+
+Different PID coefficients are used during normal driving and parking because these operations require different steering responses.
+
+### 4. Camera-Based Obstacle Avoidance
+
+**Figure 4. Linear vision-based steering algorithm**
+
+The Pixy2 camera identifies red and green traffic pillars and provides their image coordinates to the EV3 controller.
+
+Instead of using predefined obstacle avoidance movements, we calculate a dynamic target position for the detected pillar using a linear function.
+
+For a red pillar:
+
+\[
+x_{target}=-0.27y+64
+\]
+
+For a green pillar:
+
+\[
+x_{target}=0.27y+191
+\]
+
+The steering command is calculated from the difference between the target and measured horizontal image coordinates:
+
+\[
+u_v=0.5(x_{target}-x_{measured})
+\]
+
+As the pillar approaches the robot, its vertical image coordinate changes, adjusting the desired horizontal position accordingly. This enables the robot to continuously modify its trajectory rather than executing a fixed turning sequence.
+
+The red and green pillars use different target functions because they must be passed on opposite sides.
+
+### 5. Autonomous Navigation and Behavior Selection
+
+**Figure 5. Autopilot decision-making algorithm**
+
+The `Autopilot()` function selects the appropriate navigation behavior according to the information received from the sensors.
+
+When a relevant traffic pillar is detected, the robot activates the vision-based steering algorithm. When no pillar requires avoidance, the robot follows its estimated center-line position using odometry and gyroscope feedback.
+
+During corner preparation, the controller changes its heading target to guide the robot toward the next straight section.
+
+This approach allows the robot to switch between obstacle avoidance, center-line following, and cornering without interrupting the main control cycle.
+
+### 6. Wheel Encoder Odometry
+
+**Figure 6. Two-dimensional position estimation**
+
+Odometry allows the robot to estimate its position without requiring external positioning equipment.
+
+The algorithm calculates displacement using the average angular movement of the two drivetrain motor encoders. This measurement is converted into centimeters using an experimentally determined conversion factor of approximately 9.55 encoder degrees per centimeter.
+
+The displacement is projected onto the local X and Y axes using the heading measured by the gyroscope:
+
+\[
+\Delta X=\frac{\Delta\theta}{9.5495782}\sin(\alpha)
+\]
+
+\[
+\Delta Y=\frac{\Delta\theta}{9.5495782}\cos(\alpha)
+\]
+
+The calculated displacement is added to the previous position:
+
+\[
+X_k=X_{k-1}+\Delta X
+\]
+
+\[
+Y_k=Y_{k-1}+\Delta Y
+\]
+
+Here, X represents lateral displacement, while Y represents longitudinal displacement within the current track section.
+
+Odometry enables the robot to estimate its position even when the ultrasonic sensor temporarily receives unreliable measurements.
+
+### 7. Geometric Odometry Correction
+
+**Figure 7. Position correction using track markings**
+
+Wheel encoder odometry gradually accumulates errors because of wheel slip, mechanical tolerances, and heading measurement inaccuracies.
+
+To compensate for this, our algorithm uses the known geometry of the colored track markings as external position references.
+
+When the robot detects the first and second colored lines, it records the estimated coordinates of both detection points. The `SetOdometry()` function then uses the displacement between these points and the known 30-degree diagonal geometry of the field to calculate a corrected position.
+
+The corrected coordinates become the reference for the next section.
+
+Instead of allowing positioning errors to accumulate throughout the entire race, the robot regularly updates its position estimate using physical features of the competition field.
+
+### 8. Adaptive Sensor Fusion
+
+**Figure 8. Adaptive ultrasonic and odometry fusion**
+
+Neither wheel odometry nor ultrasonic measurements are sufficiently reliable in every driving situation.
+
+Odometry provides continuous position information but accumulates errors over time. The ultrasonic sensor provides an external distance reference but can mistake traffic pillars and parking elements for track walls.
+
+To address these limitations, we developed an adaptive sensor fusion algorithm inspired by the Kalman filter.
+
+The algorithm compares the lateral position estimated by odometry with the position calculated from ultrasonic measurements:
+
+\[
+\Delta=|X_{odometry}-X_{ultrasonic}|
+\]
+
+A dynamic confidence coefficient called Trust determines how much influence the ultrasonic measurement should have on the corrected position.
+
+When the measurements agree, Trust increases. When the difference becomes significant, Trust decreases during the normal rejection stage.
+
+The corrected lateral position is calculated as:
+
+\[
+X_{corrected}=T X_{ultrasonic}+(1-T)X_{odometry}
+\]
+
+where T is the Trust coefficient, limited to the range from 0 to 1.
+
+When additional geometric and environmental checks indicate that an ultrasonic measurement is reliable, it can also be used directly to correct the lateral position.
+
+This approach allows the robot to combine the continuity of odometry with the external position reference provided by the ultrasonic sensor.
+
+### 9. Dynamic Ultrasonic Sensor Positioning
+
+**Figure 9. Camera-controlled ultrasonic sensor orientation**
+
+One of the main limitations of a fixed ultrasonic sensor is that an obstacle may temporarily block its view of the track wall.
+
+To reduce this problem, we developed a motorized ultrasonic sensor mechanism that can rotate toward different sides of the track.
+
+The `ultracontroller()` function selects the desired sensor orientation according to the detected pillar signature and its vertical image coordinate. Motor D then moves the ultrasonic sensor to the selected position.
+
+The software separates sensor movement into several non-blocking stages, allowing the robot to continue reading sensors and controlling its drivetrain while the ultrasonic mechanism is rotating.
+
+Once the sensor reaches its target orientation and the settling delay is completed, its measurements become available for position correction.
+
+### 10. Corner Detection and Heading Correction
+
+**Figure 10. Track marking detection and corner management**
+
+The color sensor reads raw RGB values to identify the colored track markings.
+
+The first detected line activates the corner preparation stage, records the robot's estimated position, and reduces the driving speed. The second line triggers geometric odometry correction and confirms the transition to the next section.
+
+The `Turn()` function increments the turn counter and changes the gyroscope reference by approximately 89.9 degrees according to the current driving direction.
+
+This allows the same navigation system to operate in both clockwise and counterclockwise directions.
+
+After 12 detected corner transitions, the robot has completed the expected three-lap driving sequence and begins the transition to parking.
+
+### 11. Autonomous Parking
+
+**Figure 11. Wall-based parking localization and maneuver**
+
+After completing the main driving sequence, the robot activates a separate parking algorithm with dedicated steering and gyroscope controller coefficients.
+
+The parking procedure uses different initial maneuvers for clockwise and counterclockwise driving. The robot approaches the outer wall, adjusts its lateral distance, and corrects its heading using consecutive ultrasonic measurements.
+
+By comparing distance measurements taken at two positions, the robot estimates its angular deviation from the wall and corrects the gyroscope reference.
+
+The ultrasonic sensor is then used to detect the parking boundaries. Once the parking position has been identified, the robot executes a controlled reverse maneuver followed by a final alignment movement.
+
+Unlike a completely predefined parking sequence, this approach uses distance measurements and heading feedback to adjust the robot's position before performing the final maneuver.
+
+### 12. Main Program and Software Organization
+
+**Figure 12. Main program execution sequence**
+
+The main program integrates all individual control functions into a complete autonomous driving system.
+
+The execution begins with mechanical steering calibration, gyroscope initialization, driving direction detection, and the starting maneuver.
+
+During the race, sensor acquisition, color detection, camera processing, ultrasonic positioning, navigation decisions, and steering control are executed repeatedly within the main control cycle.
+
+In the previous EV3-G implementation, several of these processes operated as separate graphical programming branches. In Python, they are executed through cooperative, non-blocking functions, preserving their ability to progress together during the driving sequence.
+
+The main loop continues until 12 turns have been completed. The robot then approaches the parking area and executes the autonomous parking function. After the maneuver is completed, steering control remains active to maintain the final steering position.
 
 
 # Conclusion
