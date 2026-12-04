@@ -1217,6 +1217,191 @@ The resulting software represents the integration of four years of engineering e
 
 Our development philosophy has remained consistent throughout these four years: identify a specific limitation, understand its cause, develop an engineering solution, and integrate it into the existing autonomous driving system.
 
+## 2026 — Platform Experimentation and Final Engineering Decision
+
+### Transition from EV3 to SPIKE Prime
+
+At the beginning of the 2026 season, our main engineering objective was to improve the stability, repeatability, and overall reliability of the robot.
+
+One of the limitations identified in our previous EV3-based robots was their dependence on the main battery's state of charge. During testing, we observed changes in motor performance, acceleration, and camera image brightness as the battery voltage decreased. These variations made it more difficult to achieve consistent results under identical competition conditions.
+
+To investigate an alternative solution, we decided to transition from LEGO MINDSTORMS EV3 to LEGO SPIKE Prime.
+
+During our initial experiments, the SPIKE Prime platform demonstrated more consistent performance at different battery charge levels. We therefore developed an experimental robot based entirely on the SPIKE Prime system.
+
+### Software Development on SPIKE Prime
+
+The SPIKE Prime robot was programmed in Python using the Pybricks programming environment.
+
+Rather than developing a completely new navigation algorithm, we transferred the control principles developed during the 2025 season. The software retained the following fundamental systems:
+
+- Gyroscope-based heading control;
+- Closed-loop steering PID control;
+- Two-dimensional wheel encoder odometry;
+- Vision-based obstacle avoidance;
+- Kalman-inspired adaptive sensor fusion;
+- Dynamic ultrasonic sensor positioning;
+- Autonomous parking.
+
+The transition to Python provided greater flexibility in software development, mathematical calculations, debugging, and direct access to sensor data.
+
+However, transferring the existing algorithms also revealed several limitations associated with the new hardware platform.
+
+### IMU Drift and Its Impact on Odometry
+
+The most significant problem encountered during the SPIKE Prime experiments was the inconsistent heading drift of its integrated Inertial Measurement Unit (IMU).
+
+Unlike our previous EV3 configuration, which used a separate gyroscope sensor, SPIKE Prime relied on the IMU integrated directly into the hub.
+
+Our navigation architecture depends heavily on accurate heading measurements because the gyroscope is used not only for steering control but also for calculating the robot's two-dimensional position.
+
+The odometry algorithm calculates displacement using the following equations:
+
+\[
+\Delta X=\Delta s\sin(\theta)
+\]
+
+\[
+\Delta Y=\Delta s\cos(\theta)
+\]
+
+where:
+
+- \(\Delta s\) is the displacement calculated from the motor encoders;
+- \(\theta\) is the heading measured by the gyroscope;
+- \(\Delta X\) and \(\Delta Y\) are the calculated position changes.
+
+Consequently, an inaccurate heading measurement directly affects both the estimated position and the steering commands.
+
+For example, a constant heading error of 5 degrees over a straight distance of one meter can introduce approximately 8.7 cm of lateral positioning error. In Future Engineers, where the robot must navigate between closely positioned traffic pillars and parking boundaries, such an error can significantly affect navigation accuracy.
+
+During repeated experiments, we observed that the SPIKE Prime gyroscope exhibited inconsistent drift. The magnitude of this drift varied between runs, making it difficult to compensate for the error using a fixed calibration coefficient.
+
+This reduced the repeatability of our localization system and negatively affected the robot's competitive performance.
+
+### Raw IMU Data Processing
+
+To address the gyroscope drift problem, we investigated the possibility of processing raw IMU measurements independently instead of relying entirely on the heading value calculated by the hub.
+
+Using Pybricks, we accessed raw IMU data and explored the possibility of implementing our own orientation estimation algorithm.
+
+The objective was to compensate for gyroscope bias and calculate a more reliable heading by processing angular velocity measurements.
+
+In theory, the heading can be calculated by integrating the corrected angular velocity over time:
+
+\[
+\theta_k=\theta_{k-1}+(\omega_k-b_k)\Delta t
+\]
+
+where:
+
+- \(\theta_k\) is the estimated heading;
+- \(\omega_k\) is the measured angular velocity;
+- \(b_k\) is the estimated gyroscope bias;
+- \(\Delta t\) is the measurement interval.
+
+However, developing a sufficiently reliable orientation estimation system introduced additional software complexity and calibration requirements. We did not achieve the level of repeatability required by our navigation architecture during the SPIKE Prime development stage.
+
+This experiment demonstrated that access to more advanced sensor data does not automatically guarantee higher navigation accuracy. The reliability of the complete localization system is more important than the theoretical capabilities of an individual sensor.
+
+### Vision System Experiment: HuskyLens 2
+
+During the SPIKE Prime development stage, we also experimented with replacing our Pixy2 camera with the HuskyLens 2 AI vision sensor.
+
+The purpose of this experiment was to investigate whether a more advanced vision processing platform could improve traffic pillar detection and provide greater flexibility for future computer vision algorithms.
+
+HuskyLens 2 offers a more powerful processor, multiple AI recognition algorithms, an integrated touchscreen, and support for custom object detection models.
+
+However, our existing obstacle avoidance algorithm primarily requires three types of information: the color signature of a detected pillar and its horizontal and vertical image coordinates.
+
+Therefore, the most advanced camera was not necessarily the most suitable camera for our particular application.
+
+#### Pixy2 vs. HuskyLens 2
+
+| Parameter | Pixy2 | HuskyLens 2 |
+|---|---|---|
+| Processor | NXP LPC4330, 204 MHz | Kendryte K230, dual-core 1.6 GHz |
+| Vision processing | Color-based object detection and tracking | AI-based recognition and tracking |
+| Image sensor | 1296 × 976 pixels | 2 MP |
+| Frame rate | 60 FPS processing | 60 FPS camera sensor |
+| Operating voltage | Regulated 5 V | 3.3–5 V |
+| Power consumption | Approximately 0.7 W | 1.5–3 W |
+| Communication interfaces | I2C, UART, SPI, USB | I2C, UART |
+| Dimensions | 38.1 × 41.9 × 15.2 mm | 70 × 58 × 19 mm |
+| Weight | Approximately 10 g | Approximately 90 g |
+| Integrated display | No | 2.4-inch touchscreen |
+| Color recognition | Yes | Yes |
+| Custom AI model deployment | Not supported natively | Supported |
+| Integration with our existing algorithm | Directly compatible | Requires adaptation |
+| Main advantage | Lightweight, fast color-based tracking | Advanced AI processing capabilities |
+| Main disadvantage | Limited recognition capabilities | Higher weight, size, and power consumption |
+
+Although HuskyLens 2 provides significantly broader computer vision capabilities, Pixy2 already satisfies the essential requirements of our obstacle avoidance algorithm.
+
+Its lower weight, compact dimensions, lower power consumption, and compatibility with our existing software make it particularly suitable for our competition robot.
+
+### Drivetrain Performance Limitations
+
+Another important limitation identified during the SPIKE Prime experiments was drivetrain performance.
+
+Despite the improved consistency observed at different battery charge levels, our SPIKE Prime robot demonstrated lower driving speed and less satisfactory drivetrain performance than our EV3-based configurations.
+
+In our specific mechanical configurations, the EV3 motors provided a more favorable combination of rotational speed and usable torque. This allowed the robot to accelerate more effectively and maintain a higher driving speed during competition maneuvers.
+
+Since Future Engineers requires both accurate navigation and competitive completion times, sacrificing too much speed was not an acceptable long-term solution.
+
+### EV3 vs. SPIKE Prime: Experimental Evaluation
+
+| Evaluation criterion | EV3 | SPIKE Prime |
+|---|---|---|
+| Performance consistency at different battery levels | More dependent on battery voltage in our tests | More consistent in our initial tests |
+| Gyroscope configuration | External EV3 gyroscope | Integrated IMU |
+| Heading repeatability | Better in our tested configuration | Inconsistent drift observed |
+| Odometry reliability | More suitable for our localization algorithm | Negatively affected by heading drift |
+| Drivetrain speed | Higher in our robot | Lower in our robot |
+| Usable drivetrain torque | More favorable in our configuration | Less satisfactory in our configuration |
+| Python programming | Supported through Pybricks | Supported through Pybricks |
+| Tested vision system | Pixy2 | HuskyLens 2 |
+| Software compatibility | Compatible with our accumulated algorithms | Required additional adaptation |
+| Final engineering decision | Selected | Experimental platform |
+
+### Final Decision: Returning to EV3
+
+After evaluating both platforms, we decided to return to LEGO MINDSTORMS EV3 for our final 2026 competition robot.
+
+Although SPIKE Prime offered advantages in power consistency and access to integrated IMU data, these advantages did not compensate for the localization difficulties and lower drivetrain performance observed during our experiments.
+
+Instead of accepting these limitations, we decided to address the original EV3 power-related problem directly.
+
+We introduced an independent power supply for the Pixy2 camera, consisting of a single 18650 lithium-ion battery and a compact 5 V, 2 A power management module. This separated the camera's power supply from the EV3 battery and removed its direct dependence on the main battery's state of charge.
+
+The original EV3 battery continues to supply the controller, motors, and standard LEGO sensors, while the camera receives power from its dedicated battery.
+
+This solution allows us to retain the advantages of the EV3 drivetrain and our established gyroscope-based localization system while addressing one of the main weaknesses of the original power architecture.
+
+### Final Python Software Architecture
+
+Although we returned to EV3 hardware, we retained the Python programming approach introduced during the SPIKE Prime experiments.
+
+Our existing EV3-G control algorithms were migrated to Pybricks MicroPython while preserving the fundamental navigation principles developed throughout the previous competition seasons.
+
+The graphical My Blocks were converted into modular Python functions, and previously parallel graphical branches were reorganized into cooperative control processes.
+
+The final software integrates:
+
+- Cascaded heading and steering control;
+- Vision-based obstacle avoidance;
+- Two-dimensional encoder odometry;
+- Geometric position correction using track markings;
+- Kalman-inspired adaptive sensor fusion;
+- Dynamic ultrasonic sensor orientation;
+- Autonomous parallel parking;
+- Real-time diagnostic information.
+
+Returning to EV3 was not a step backward. It was an engineering decision based on experimental evaluation, system-level performance, and the specific requirements of our autonomous driving architecture.
+
+Rather than selecting hardware based solely on its generation or technological capabilities, we prioritized measurable performance, navigation accuracy, repeatability, and compatibility with our control system.
+
 
 ## Team Photos
 ![alt text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Team_photos/team%20photo%20together.jpeg)
