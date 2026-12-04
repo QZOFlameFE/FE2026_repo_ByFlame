@@ -1016,7 +1016,7 @@ The README file contains all the information about the project structure and is 
 </td>
       <td width=50%>
         
-  ![alt text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Vehicle_photos/Final_Style.jpeg)
+  ![alt text](https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Vehicle_photos/08_Rear_three_quarter.png)
     
   </td>
 </tr>
