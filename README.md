@@ -1129,12 +1129,14 @@ The README file contains all the information about the project structure and is 
 
 
 # Code explanation
-The code is written in LEGO MINDSTORMS block programming language and you can download and check it 
+The code is written in python programming language and you can download and check it 
 <a href="https://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Instructions/mainn.py">here</a>. </br>
-You can also download the previous version of the code, compare it with the new one, and follow our progress.</br>
+You can also download the previous version of the code, written in LEGO MINDSTORMS EV3 compare it with the new one, and follow our progress.</br>
 <a href="http://github.com/QZOFlameFE/FE2026_repo_ByFlame/blob/main/Instructions/FE.ev3">previous code</a> <br> <br>
 
 ## Explanation of the Main Control Algorithms
+<p> Previously we used ev3 programm for coding and it was okay until the program reached about 300KB. After reaching 300 KB EV3 file overloads LEGO MINDSTORMS programming environment and that leads to two main problems: first it becomes impossible to open the program as LEGO MINDSTORMS crashes, second during startup, the robot becomes uncontrollable due to software glitches and begins spinning in place. To address this issue and make it more convenient to describe the code in documentation and make code more readable for you, we switched to Python. </p>
+</br>
 
 ### 1. Sensor Acquisition and Control Cycle
 
@@ -1154,9 +1156,9 @@ The proportional component corrects the current heading error, while the derivat
 
 The controller can be represented as:
 
-\[
-u_g = K_p e_g + K_d(e_g-e_{g,previous})
-\]
+$$
+u_g = K_p e_g + K_d(e_g - e_{g,\text{previous}})
+$$
 
 The calculated steering target is limited to prevent excessive steering movement.
 
@@ -1182,21 +1184,21 @@ Instead of using predefined obstacle avoidance movements, we calculate a dynamic
 
 For a red pillar:
 
-\[
-x_{target}=-0.27y+64
-\]
+$$
+x_{\text{target}} = -0.27y + 64
+$$
 
 For a green pillar:
 
-\[
-x_{target}=0.27y+191
-\]
+$$
+x_{\text{target}} = 0.27y + 191
+$$
 
 The steering command is calculated from the difference between the target and measured horizontal image coordinates:
 
-\[
-u_v=0.5(x_{target}-x_{measured})
-\]
+$$
+u_v = 0.5(x_{\text{target}} - x_{\text{measured}})
+$$
 
 As the pillar approaches the robot, its vertical image coordinate changes, adjusting the desired horizontal position accordingly. This enables the robot to continuously modify its trajectory rather than executing a fixed turning sequence.
 
@@ -1224,23 +1226,23 @@ The algorithm calculates displacement using the average angular movement of the 
 
 The displacement is projected onto the local X and Y axes using the heading measured by the gyroscope:
 
-\[
-\Delta X=\frac{\Delta\theta}{9.5495782}\sin(\alpha)
-\]
+$$
+\Delta X = \frac{\Delta\theta}{9.5495782}\sin(\alpha)
+$$
 
-\[
-\Delta Y=\frac{\Delta\theta}{9.5495782}\cos(\alpha)
-\]
+$$
+\Delta Y = \frac{\Delta\theta}{9.5495782}\cos(\alpha)
+$$
 
 The calculated displacement is added to the previous position:
 
-\[
-X_k=X_{k-1}+\Delta X
-\]
+$$
+X_k = X_{k-1} + \Delta X
+$$
 
-\[
-Y_k=Y_{k-1}+\Delta Y
-\]
+$$
+Y_k = Y_{k-1} + \Delta Y
+$$
 
 Here, X represents lateral displacement, while Y represents longitudinal displacement within the current track section.
 
@@ -1272,9 +1274,9 @@ To address these limitations, we developed an adaptive sensor fusion algorithm i
 
 The algorithm compares the lateral position estimated by odometry with the position calculated from ultrasonic measurements:
 
-\[
-\Delta=|X_{odometry}-X_{ultrasonic}|
-\]
+$$
+\Delta = |X_{\text{odometry}} - X_{\text{ultrasonic}}|
+$$
 
 A dynamic confidence coefficient called Trust determines how much influence the ultrasonic measurement should have on the corrected position.
 
@@ -1282,9 +1284,9 @@ When the measurements agree, Trust increases. When the difference becomes signif
 
 The corrected lateral position is calculated as:
 
-\[
-X_{corrected}=T X_{ultrasonic}+(1-T)X_{odometry}
-\]
+$$
+X_{\text{corrected}} = T X_{\text{ultrasonic}} + (1 - T) X_{\text{odometry}}
+$$
 
 where T is the Trust coefficient, limited to the range from 0 to 1.
 
